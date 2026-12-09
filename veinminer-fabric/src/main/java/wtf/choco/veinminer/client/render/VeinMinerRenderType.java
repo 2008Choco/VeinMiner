@@ -4,47 +4,28 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.resources.Identifier;
 
 public final class VeinMinerRenderType {
 
-    private static final RenderPipeline PIPELINE_WIREFRAME = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath("veinminer_companion", "pipeline/wireframe"))
-            .withColorTargetState(ColorTargetState.DEFAULT) // ARGB
-            .withCull(false)
-            .build());
+    public static final RenderPipelines.LinesParameters PIPELINE_LINES_TRANSLUCENT_LESS_THAN_DEPTH = new RenderPipelines.LinesParameters(
+            new LineRenderPipelineVariant(
+                "veinminer_companion_translucent_less_than_depth",
+                    new ColorTargetState(BlendFunction.TRANSLUCENT),
+                    new DepthStencilState(CompareOp.LESS_THAN, true),
+                    false
+            ),
+            null
+    );
 
-    private static final RenderPipeline PIPELINE_WIREFRAME_TRANSPARENT = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath("veinminer_companion", "pipeline/wireframe_transparent"))
-            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)) // ARGB
-            .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN, true))
-            .withCull(false)
-            .build());
-
-    private static final RenderType WIREFRAME = RenderType.create("veinminer_companion:wireframe", RenderSetup.builder(PIPELINE_WIREFRAME)
+    public static final RenderType LINES_TRANSLUCENT_LESS_THAN_DEPTH = RenderType.create("veinminer_companion_lines_translucent_less_than_depth", RenderSetup.nonOitBuilder(RenderPipelines.lines(PIPELINE_LINES_TRANSLUCENT_LESS_THAN_DEPTH))
             .setLayeringTransform(LayeringTransform.NO_LAYERING)
             .createRenderSetup()
     );
-
-    private static final RenderType WIREFRAME_TRANSPARENT = RenderType.create("veinminer_companion:wireframe_transparent", RenderSetup.builder(PIPELINE_WIREFRAME_TRANSPARENT)
-            .setLayeringTransform(LayeringTransform.NO_LAYERING)
-            .createRenderSetup()
-    );
-
-    private VeinMinerRenderType() { }
-
-    public static RenderType wireframe() {
-        return WIREFRAME;
-    }
-
-    public static RenderType wireframeTransparent() {
-        return WIREFRAME_TRANSPARENT;
-    }
 
 }

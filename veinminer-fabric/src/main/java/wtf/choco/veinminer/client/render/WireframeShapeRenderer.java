@@ -2,11 +2,12 @@ package wtf.choco.veinminer.client.render;
 
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.profiling.Profiler;
@@ -56,7 +57,7 @@ public final class WireframeShapeRenderer {
      *
      * @return true if the block outline should be rendered, or false to hide it
      */
-    public boolean render(@NotNull LevelRenderContext context) {
+    public boolean render(@NotNull LevelSubmitContext context) {
         Minecraft client = Minecraft.getInstance();
         if (!this.client.hasServerState()) {
             return true;
@@ -94,8 +95,8 @@ public final class WireframeShapeRenderer {
         PoseStack stack = context.poseStack();
         stack.pushPose();
         stack.translate(relX, relY, relZ);
-        this.renderShape(shape, collector, VeinMinerRenderType.wireframe(), stack, WIREFRAME_COLOR_SOLID, lineWidth, false);
-        this.renderShape(shape, collector, VeinMinerRenderType.wireframeTransparent(), stack, WIREFRAME_COLOR_TRANSLUCENT, lineWidth, true);
+        this.renderShape(shape, collector, RenderTypes.LINES, stack, WIREFRAME_COLOR_SOLID, 2, false);
+        this.renderShape(shape, collector, VeinMinerRenderType.LINES_TRANSLUCENT_LESS_THAN_DEPTH, stack, WIREFRAME_COLOR_TRANSLUCENT, 1, true);
         stack.popPose();
 
         Profiler.get().pop();

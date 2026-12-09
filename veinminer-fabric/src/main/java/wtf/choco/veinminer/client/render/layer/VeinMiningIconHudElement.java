@@ -2,10 +2,9 @@ package wtf.choco.veinminer.client.render.layer;
 
 import com.mojang.blaze3d.platform.Window;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.profiling.Profiler;
 
@@ -28,13 +27,13 @@ public final class VeinMiningIconHudElement extends VeinMinerHudElement {
     }
 
     @Override
-    public void render(@NotNull FabricServerState serverState, @NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker delta) {
+    public void render(@NotNull FabricServerState serverState, @NotNull GuiGraphicsExtractor graphics) {
         Profiler.get().push("veinMiningIcon");
 
         Window window = Minecraft.getInstance().getWindow();
         int width = window.getGuiScaledWidth(), height = window.getGuiScaledHeight();
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, VEINMINER_ICON_LOCATION, (width / 2) + 8, (height / 2) - 4, 0, 0, 8, 8, 8, 8);
+        graphics.blit(GuiPipeline.TEXTURED, VEINMINER_ICON_LOCATION, (width / 2) + 8, (height / 2) - 4, 0, 0, 8, 8, 8, 8);
 
         Profiler.get().pop();
     }

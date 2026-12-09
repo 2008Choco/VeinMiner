@@ -226,6 +226,12 @@ public final class FabricServerState implements FabricMessageReceiver, VeinMiner
      * @param message the message to send
      */
     public void sendMessage(@NotNull Message<VeinMinerServerboundMessageListener> message) {
+        // If we're in singleplayer, we're not going to send any messages to the server, otherwise we would crash.
+        // If we want to handle any "messages", because we're a client-exclusive mode, we have to have some sort of fallback data
+        if (Minecraft.getInstance().isLocalServer()) {
+            return;
+        }
+
         VeinMiner.PROTOCOL.sendMessageToServer(this, message);
     }
 

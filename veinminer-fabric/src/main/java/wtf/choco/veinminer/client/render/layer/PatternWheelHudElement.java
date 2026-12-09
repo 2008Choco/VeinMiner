@@ -32,10 +32,10 @@ public final class PatternWheelHudElement extends VeinMinerHudElement {
     }
 
     @Override
-    public void render(@NotNull FabricServerState serverState, @NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker delta) {
+    public void render(@NotNull FabricServerState serverState, @NotNull GuiGraphicsExtractor graphics) {
         Profiler.get().push("veinminerPatternWheel");
 
-        int colour = ARGB.color(calculateAlpha(delta), 0xFFFFFF);
+        int colour = ARGB.color(calculateAlpha(graphics.deltaTracker()), 0xFFFFFF);
         String before = serverState.getPreviousPattern().toString();
         String selected = serverState.getSelectedPattern().toString();
         String after = serverState.getNextPattern().toString();

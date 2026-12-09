@@ -26,12 +26,12 @@ worldguard = "7.0.9"
 folialib = "0.5.1"
 
 # (fabric)
-fabric-api = "0.161.0+26.3"
-fabric-loader = "0.19.5"
-minecraft = "26.3"
+fabric-api = "0.169.2+26.4"
+fabric-loader = "0.20.1"
+minecraft = "26.4"
 
 # plugins
-fabric-loom = "1.18-SNAPSHOT"
+fabric-loom = "1.19-SNAPSHOT"
 shadow = "9.4.0"
 
 [libraries]
